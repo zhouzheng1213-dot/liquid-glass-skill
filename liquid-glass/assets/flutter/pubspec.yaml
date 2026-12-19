@@ -1,0 +1,16 @@
+name: motion_lab
+description: An offline Flutter component gallery adapted from FlClash.
+publish_to: none
+version: 1.0.0
+environment:
+  sdk: ">=3.10.0 <4.0.0"
+  flutter: ">=3.50.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  prism_ui:
+    path: vendor/prism_ui
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+

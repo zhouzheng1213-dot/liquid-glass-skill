@@ -1,0 +1,96 @@
+/* Combined adaptation GPL-3.0. Component origins in ../../references/sources.md. */
+:root{--blue:#096aff;--ink:#151923;--gray:#737986;--line:#ebeef3;--pale:#f3f5f8;--menu-fg:var(--ink);--menu-accent:var(--blue);--menu-glass:rgba(253,254,255,.81);--speed:1;--ease:cubic-bezier(.2,.85,.26,1);--curve:cubic-bezier(.175,.885,.32,1.275)}
+.brand,.glass,.optic,.lens,.pill,.switch{will-change:transform}.glass,.optic,.pill,.switch{transform:translate(var(--bx,0px),var(--by,0px)) scale(var(--sx,1),var(--sy,1));transition:transform calc(.46s * var(--speed)) var(--curve),background-color .25s,color .25s}
+.pressing{transition:transform calc(.16s * var(--speed)) var(--ease)!important}.glass:after,.optic:after,.lens:after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle 82px at var(--px,50%) var(--py,50%),#fff9,transparent);opacity:0;transition:opacity .42s;z-index:1}.pressing:after,.moving .lens:after{opacity:.5;transition-duration:.12s}
+.optic{position:relative;isolation:isolate;border-radius:99px;box-shadow:0 3px 13px #00152326,0 1px 3px #00152323;background:#1e354b36;color:white;text-shadow:0 1px 6px #0002;overflow:hidden;backdrop-filter:saturate(1.5) blur(4px);-webkit-backdrop-filter:saturate(1.5) blur(4px)}
+.optic canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2}.optic:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:linear-gradient(139deg,#ffffff3d,#b3cee621 53%,#ffffff30);box-shadow:inset 1px 1.2px 1px #fff9,inset -1px -1px 1px #ffffff69,inset -1.5px -2px 5px #08264235,inset 2px 2px 6px #ffffff47}
+.optic svg{filter:drop-shadow(0 1px 2px #1129344d)}.optic:hover{color:white;--sx:1.04;--sy:1.04}.optic:hover:after{opacity:.3}.optic:focus-visible{outline-color:white}.optic.saved:before{background:#106affcf}.optic.saved svg{fill:currentColor}
+.am-clip button{justify-content:flex-start;font-weight:500}.am-clip button .i{width:20px;height:20px}
+.noGlass .optic{background:#101d2a9c;backdrop-filter:none}.noGlass .optic canvas,.noGlass .optic:before{display:none}.noGlass .glass,.noGlass .rail,.noGlass .am-glass{background:#f5f6fa!important;backdrop-filter:none!important}.noGlass .lens{background:white!important}
+/* One clipped surface. The shadow does not draw a second offset perimeter. */
+.am-layer{--menu-glass:linear-gradient(140deg,#f2f7fc78,#e4edf644 65%,#dae6f04d)}
+.am-layer .am-glass{backdrop-filter:saturate(1.4) blur(9px);-webkit-backdrop-filter:saturate(1.4) blur(9px)}
+.am-shadow{filter:blur(12px);transform:translateY(6px)}
+.am-shadow:before{background:#10223c25}
+.am-layer.photoMenu{--menu-fg:white;--menu-hover:#ffffff22}
+.am-glass canvas{position:absolute;pointer-events:none}
+.am-layer .am-clip button{font-weight:550}
+.photoMenu .am-clip button{text-shadow:0 1px 4px #00111c88}
+.photoMenu .am-clip svg{filter:drop-shadow(0 1px 2px #00111c88)}
+.am-layer .am-clip button:active{background:#97bfe948}
+.am-glyph button{transition:none}
+.inFlight{transition:none!important;transform:none}
+.inFlight:not(.carryMark) svg{opacity:0}
+.am-layer .am-clip button{transition:background-color calc(.085s * var(--speed)) ease-out}
+.inFlight:after{opacity:calc(var(--start-glow,0) * var(--glow,0))!important;transition:none}
+.am-glyph .menuMark{display:grid;place-items:center;padding:0;color:var(--gray);background:transparent}
+.lightMark .menuMark{color:white;filter:drop-shadow(0 1px 2px #1129344d)}
+.photoMenu .am-glass{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* A single glass plate. Only the glyphs and labels move. */
+@media(min-width:701px){
+  header:before{mask-image:linear-gradient(90deg,#000,transparent 34%,transparent 66%,#000)}
+}
+#nav{
+  --ink-tab:#4f5d70;--active-tab:#005ee9;--shine:#ffffff4d;--soft:3.1px;
+  position:relative;display:flex;align-items:center;width:218px;height:51px;border-radius:99px;
+  touch-action:pan-y;user-select:none;-webkit-user-select:none
+}
+@media(max-width:700px){
+  #nav{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%)}
+}
+#nav:before,#nav:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+#nav:before{
+  background:linear-gradient(163deg,var(--shine),transparent 28%,transparent 80%,#ffffff14);
+  background-color:rgba(236,244,250,.29);
+  box-shadow:0 5px 19px #102e5514,0 1px 3px #01245112,inset 0 0 0 .65px #15365712,inset 0 -1.5px 2px #27385a0a;
+  -webkit-backdrop-filter:saturate(1.32) blur(var(--soft));backdrop-filter:saturate(1.32) blur(var(--soft));
+  transition:background-color .14s,box-shadow .14s
+}
+#nav.refracting:before{backdrop-filter:saturate(1.32) blur(var(--soft)) url(#navLens) brightness(var(--light,1))}
+#nav:after{
+  padding:1px;opacity:.85;
+  background:linear-gradient(156deg,#fff 6%,#ffffff2b 29%,#ffffff12 54%,#ffffff30 72%,#fff 97%);
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude
+}
+#nav.onPhoto{--ink-tab:#f0f7ff;--active-tab:white;--shine:#ffffff30;--soft:1.68px;--light:.92}
+#nav.onPhoto:before{
+  background-color:rgba(5,26,42,.30);
+  box-shadow:0 8px 22px -6px #0e264439,0 1.5px 3px #0a223015,inset 0 -1.2px 2.4px #06204321,inset 1.4px 2px 5px #ffffff22
+}
+#nav button{
+  --open:0;--fill:0;--label:0;--pop:1;--label-width:2.04em;
+  position:relative;flex:1 0 auto;height:100%;padding:0;gap:0;touch-action:pan-y;border-radius:26px;
+  font:570 15px/1.25 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.02em;
+  color:var(--ink-tab);transition:color .14s
+}
+#nav button:first-child{padding-left:24px;justify-content:flex-start}
+#nav button:nth-child(2){--label-width:3.06em;flex-grow:2}
+#nav button:last-child{padding-right:24px;justify-content:flex-end}
+#nav button.active{color:var(--active-tab)}
+#nav button:focus-visible{outline-offset:-3px;outline-width:2px}
+#nav.onPhoto button{text-shadow:0 1px 4px #00112655;outline-color:#fff}
+#nav .symbol{position:relative;display:block;width:calc(21px + 2px * var(--open));aspect-ratio:1;transform:scale(var(--pop));pointer-events:none}
+#nav .i{position:absolute;inset:0;width:100%;height:100%;stroke-width:1.8;opacity:calc(1 - var(--fill))}
+#nav .i:last-child{opacity:var(--fill)}
+#nav.onPhoto .symbol{filter:drop-shadow(0 1px 2px #0011262f)}
+#nav .label{
+  display:block;pointer-events:none;text-align:left;overflow:hidden;
+  width:calc((var(--label-width) + 7.5px) * var(--open));opacity:var(--label)
+}
+#nav .label span{display:block;width:max-content;padding-left:7.5px;transform-origin:left center;transform:scale(var(--open),calc(.78 + .22 * var(--open)))}
+.noGlass #nav:before{background:#f5f6fa;backdrop-filter:none;-webkit-backdrop-filter:none}
+.noGlass #nav:after{display:none}
+@media(prefers-reduced-motion:reduce){#nav button,#nav:before{transition:none}}
+
+#nav,#nav *,#nav:before,#nav:after,.am-layer *,.optic,.optic:before,.optic:after{box-sizing:border-box}
+#nav button,.optic,.menuMark,.am-clip button{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;border:0;white-space:nowrap;font:inherit}
+#nav button{background:none;font:570 15px/1.25 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+#nav button:first-child{padding-left:24px;justify-content:flex-start}
+#nav button:last-child{padding-right:24px;justify-content:flex-end}
+.am-clip button{justify-content:flex-start;padding:0 14px}
+.symbol,.i{pointer-events:none}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+#nav svg.i{width:100%;height:100%;stroke-width:1.8}
+.am-clip button svg.i{width:20px;height:20px}
+@media(prefers-reduced-motion:reduce){.am-layer *,.optic,.optic:after,#nav *{transition:none!important}}
