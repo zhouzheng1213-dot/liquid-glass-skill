@@ -4,6 +4,10 @@
 
 [Backdrop 2.0.2](../assets/compose/backdrop-2.0.2/) 包含库的 commonMain、androidMain、skikoMain 源码，示例 Kotlin 文件和依赖版本参考。它是源码快照，未包含完整 Gradle 工程、壁纸资源、APK 或预下载依赖。先查宿主版本。已有匹配库时直接复用，避免把同一库源码和 Maven 依赖重复加入。
 
+## 素音图文版
+
+底栏选第 3 项图文常驻时，Android 用 [PureGlassDock](../assets/compose/pure/liquid/PureGlassDock.kt) 替换下方的导航调用，传入 motion、elastic、dark、accent。完整示例、依赖边界和手势行为见 [素音接入说明](pure.md)。桌面端复用几何和光学参数，保留桌面图形接口。
+
 ## 接入常规控件
 
 包内 [模块配置](../assets/compose/backdrop-2.0.2/backdrop/build.gradle.kts) 的坐标为 `io.github.kyant0:backdrop:2.0.2`。在应用已有依赖管理中确认能解析匹配的 Android 或桌面变体，再加入对应源集。使用上游 Capsule 等类型的组件还要核对 `io.github.kyant0:shapes:1.2.1`。不需要把上游发布、签名或应用插件移入目标项目。

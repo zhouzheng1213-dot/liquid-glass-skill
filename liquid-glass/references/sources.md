@@ -11,4 +11,10 @@
 
 新版 GlassMotion.kt 与 GlassStudio.kt 提供独立的转场几何、Compose 图片与面板层和横向透镜，采用 Apache-2.0。GlassControls.kt 改编 prism_ui 开关和阻尼拖拽，按 GPL-3.0 分发。Studio 的菜单、手势、开关沿用上述来源与声明，新增原图回位、修正弹窗末帧及主题偏好。网页示例代码按 GPL-3.0 提供。Studio 中的缩略照片仅作界面示例，来自 Unsplash，具体来源在离线示例页脚「影像与动效」中，图片不适用代码许可。移植时使用项目自己的素材。
 
+## 素音参考移植
+
+[素音组件](pure.md) 来自用户提供的 PureMusic AI Reference Kit 的 17 个界面文件、共享边界与弧线计算、强调色枚举。包内调整了命名空间、导航入口、取消与外部选择同步、扫光读取、动效开关和菜单交接。未引入音乐业务、网络接口、音频、安装包、签名材料或整套工程。
+
+底栏及光学代码沿用 Kyant AndroidLiquidGlass 的基础组件，水滴及部分手势与上面的 FlClash、prism_ui 实现相关。UiMoments 源注释注明 Like Burst 与 Leaf Tabs 的设计参考为 guanmo-ai/ui-moments。此本地移植未给用户项目新增公开许可。再分发前逐项核对权利与第三方声明。
+
 导入源码时保留对应声明与修改记录。项目不接受 GPL 代码时，避免复制或翻译本包的 GPL 实现，选用符合项目要求的独立组件。

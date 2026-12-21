@@ -12,11 +12,13 @@
 
 ## Compose 模板对应关系
 
+- 底栏第 3 项图文常驻对应 B 的素音图文版。用 [PureGlassDock](../assets/compose/pure/liquid/PureGlassDock.kt) 接入当前路由、强调色、明暗、动效和外拉偏好。需要播放器与封面联动、卡片整面展开、按钮原位进出、边光收尾的水滴菜单或滑杆时见 [素音接入说明](pure.md)。同一位置只采用一套转场。
+
 - [GlassMotion.kt](../assets/compose/GlassMotion.kt) 不依赖 UI。GlassBox 左上角、宽高和半径统一用根内 px。toolBounds 给出搜索／设置外框。photoFrame 分别输出移动窗口与原图像素矩形。DockLens 独立使用 dp。
 - [GlassStudio.kt](../assets/compose/GlassStudio.kt) 的 rememberGlassFlight 放在持续组合的宿主，不能仅在 expanded 时调用。源和目标都有尺寸后再启动。用 onLanded(false) 处理已打开内容的最终收回，过滤初始化的关闭状态。进度为零直接显示源。GlassPanelFlight 是视觉层，宿主负责路由、点击拦截、键盘与焦点。最终尺寸测量使用宿主真实内容，避免同时显示两份内容。
 - 搜索按钮图标在独立绘制层移动，接到输入框原有图标。提示文字等图标接近落点后出现。设置行随外框分批进入，二级页面继续使用克制的玻璃。末段使用同一套边框、圆角、阴影与折射。稳定面板可直接保留同一层，避免换树引起字形重排。
 - 全屏同一时刻只画一份原始图像。保留源布局占位，用 GlassPhoto 绘制已解码的同一 ImageBitmap。按源的 ContentScale.Crop 和焦点得到出发采样矩形，全屏铺满或查看全图。回到源裁切之后再显示标题、收藏、更多等覆盖层。复用原图，避免重新请求或先显示低清占位。暗幕仅在图像背后。
-- 底栏 A 用 [CompactGlassNav.kt](../assets/compose/CompactGlassNav.kt)，B 用 SlidingGlassNav。两种均由宿主控制 selected。B 保留三块等宽命中区，图标在透镜上方。检查 RTL、横向滑动、反向、取消与松手只触发一次。自定义方案按实际文字宽度和字体缩放布局，保留选中语义。底栏使用 navigationBarsPadding 或宿主已消费的 Insets，避免双重补偿。
+- 底栏 A 用 [CompactGlassNav.kt](../assets/compose/CompactGlassNav.kt)，第 2 项用 SlidingGlassNav。所有方案均由宿主控制 selected。B 保留三块等宽命中区，图标在透镜上方。检查 RTL、横向滑动、反向、取消与松手只触发一次。自定义方案按实际文字宽度和字体缩放布局，保留选中语义。底栏使用 navigationBarsPadding 或宿主已消费的 Insets，避免双重补偿。
 - [GlassControls.kt](../assets/compose/GlassControls.kt) 包含 GlassSwitch 和 Modifier.glassElastic。开关传入宿主强调色，整行点击与控件自身只绑定一次切换。卡片放在纵向滚动列表里时保留 horizontalOnly。搜索和更多按钮可使用双轴回弹。底栏已有横向识别器，垂直外拉和越界阻尼接到同一个识别器，避免两个手势竞争。
 - 折射依赖、材质层级和兼容分支见 [Compose 接入](compose.md)。原生 View 可在同根自定义 View 中用 Canvas.clipPath 和 drawBitmap 绘制 photoFrame 的结果，配合 Choreographer 与 GlassSpring。Flutter 对照 [桌面与 Flutter](desktop.md)。React Native 使用同一根视图中的测量和逐帧手势驱动，保留真实图片资源标识。
 
