@@ -1,7 +1,7 @@
 interface:
   display_name: "液态玻璃 · Liquid Glass"
-  short_description: "为安卓、网页和桌面应用实现液态玻璃、弹性导航和原位水滴菜单"
-  default_prompt: "用 $liquid-glass 为当前界面加入液态玻璃效果，保留现有交互并检查慢放衔接。"
+  short_description: "优先适配安卓的液态玻璃底栏、原位进出动画和手势，兼容网页与桌面"
+  default_prompt: "用 $liquid-glass 制作液态玻璃界面，涉及未定样式的底栏时先让我选标签展开、滑动玻璃或自定义。检查进出动画和末帧对齐。"
 
 policy:
   allow_implicit_invocation: true

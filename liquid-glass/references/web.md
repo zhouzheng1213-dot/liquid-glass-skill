@@ -1,6 +1,15 @@
 # Web 与浏览器内核桌面
 
-打开 [index.html](../assets/web/index.html) 即可离线体验。所有依赖位于同一目录。可单独复制整个 web 目录作为示例。背景由 demo.js 本地绘制，没有远程请求。
+完整交互用 [漫游志 Studio](../assets/web/studio/index.html)，保留整个 web 文件夹后可直接离线打开。首次体验可试选底栏和动效，右上角设置可重新引导。图片为缩小的场景预览。仅需轻量导航和菜单时打开 [基础示例](../assets/web/index.html)，背景由 demo.js 本地绘制。
+
+## 完整交互移植
+
+按 Studio 的 index.html 中的脚本顺序加载，文件共享顶层作用域。仅复制需要的逻辑到业务组件，保留必要依赖。两套示例独立运行，不混用全局初始化。
+
+- [弹簧和滑动透镜](../assets/web/studio/studio.js) 与 [折射和手势](../assets/web/studio/optics.js) 配合。包含标签展开、横向弹性透镜及自定义，速度和主题集中在 S 中。
+- [设置与引导](../assets/web/studio/studio-panel.js)、[开关和拖拽](../assets/web/studio/studio-touch.js) 及 [样式](../assets/web/studio/studio.css) 一起查看。可在原型里调整拖拽、强调色、跟随系统、折射强度和播放速度。
+- [按钮到搜索或设置](../assets/web/studio/studio-tools.js) 先脱离临时图标再测真实面板。交接使用同一位置与玻璃参数。结果变化、旋转和收回时重新测量。返回路径见 [搜索结果](../assets/web/studio/studio-viewer.js)。
+- [原图全屏](../assets/web/studio/studio-photo.js) 移动原有图片节点，分别插值像素和窗口。落位后恢复控件并刷新玻璃。检查快速反向时不残留第二个图层。
 
 ## 迁移
 

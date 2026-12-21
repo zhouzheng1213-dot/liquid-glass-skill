@@ -9,4 +9,6 @@
 | Web 与 DropMotion.kt | 光学采样改编自 Kyant 2.0.2，菜单弹簧与融合借鉴上述 prism_ui。网页新增单层紧凑导航、可中断的连续轮廓与慢放修复。Kotlin 水滴模型由该网页版本移植。 | [GPL-3.0](../assets/web/LICENSE-GPL-3.0.txt)、[Apache-2.0](../assets/web/LICENSE-Apache-2.0.txt)、[NOTICE](../assets/web/NOTICE) |
 | 对照图 | assets/look 为漫游志网页局部渲染，背景取自 [Unsplash 山湖照片](https://images.unsplash.com/photo-1501785888041-af3ef285b470)。 | 仅用来核对样式。目标应用使用自己的内容。 |
 
-导入源码时保留对应声明与修改记录。项目不接受 GPL 代码时，避免复制或翻译本包的 GPL 实现，选用符合项目要求的独立组件。只需要原生折射和导航时，可以单独使用 Compose 的 Backdrop 与 CompactGlassNav.kt，不必引入 DropMotion.kt、Flutter 或 Web 示例。
+新版 GlassMotion.kt 与 GlassStudio.kt 提供独立的转场几何、Compose 图片与面板层和横向透镜，采用 Apache-2.0。GlassControls.kt 改编 prism_ui 开关和阻尼拖拽，按 GPL-3.0 分发。Studio 的菜单、手势、开关沿用上述来源与声明，新增原图回位、修正弹窗末帧及主题偏好。网页示例代码按 GPL-3.0 提供。Studio 中的缩略照片仅作界面示例，来自 Unsplash，具体来源在离线示例页脚「影像与动效」中，图片不适用代码许可。移植时使用项目自己的素材。
+
+导入源码时保留对应声明与修改记录。项目不接受 GPL 代码时，避免复制或翻译本包的 GPL 实现，选用符合项目要求的独立组件。

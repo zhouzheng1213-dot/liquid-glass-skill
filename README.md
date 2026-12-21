@@ -1,6 +1,8 @@
 # Liquid Glass · 液态玻璃
 
-面向 Android、Web 和桌面应用的 UI Skill。包含玻璃折射、只展开当前标签的弹性导航，以及从「⋯」按钮原位展开、可中途收回的水滴菜单。
+优先适配 Android 的液态玻璃 UI Skill，也支持网页、Flutter 与桌面应用。包含搜索和设置原位进出、同一张图片全屏缩放、开关与弹性拖动，以及从「⋯」按钮展开的水滴菜单。
+
+涉及底栏且还没指定样式时，AI 会先问你选「标签展开」「滑动玻璃」还是「自定义」。标签展开只显示当前项文字。滑动玻璃使用横向透镜，拖动时拉伸，松手后回弹。三种方案共用强调色、动效和系统明暗设置。
 
 **[下载完整 Skill](https://github.com/zhouzheng1213-dot/liquid-glass-skill/releases/latest/download/liquid-glass.zip)**　·　[单文件提示词](https://raw.githubusercontent.com/zhouzheng1213-dot/liquid-glass-skill/main/liquid-glass-prompt.md)　·　[查看 SKILL.md](liquid-glass/SKILL.md)　·　[版本与校验文件](https://github.com/zhouzheng1213-dot/liquid-glass-skill/releases/latest)
 
@@ -35,7 +37,9 @@
 
 ## 预览与接入
 
-下载完整 ZIP 并解压，在浏览器中打开 `liquid-glass/assets/web/index.html`。示例可离线运行，支持拖动导航、切换折射强度、色散和 0.25 倍慢放。
+下载完整 ZIP 并解压，在浏览器打开 `liquid-glass/assets/web/studio/index.html`。可离线试用引导、三种底栏、主题、照片全屏、搜索、设置和 0.25 倍慢放。轻量示例仍在 `liquid-glass/assets/web/index.html`。
+
+安卓请从 [Android 进出动画和手势指南](liquid-glass/references/android.md) 开始。包内附带 [Compose 转场与滑动底栏](liquid-glass/assets/compose/GlassStudio.kt)、[运动几何](liquid-glass/assets/compose/GlassMotion.kt)、[开关与拖拽](liquid-glass/assets/compose/GlassControls.kt)。
 
 | 目标 | 参考 |
 | --- | --- |

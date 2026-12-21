@@ -1,5 +1,7 @@
 # Android 和 Compose Desktop
 
+先按 [Android 交互说明](android.md) 选择底栏和进出路径。方案 A 见下文。方案 B 使用同目录的 [GlassStudio.kt](../assets/compose/GlassStudio.kt) 与 [GlassMotion.kt](../assets/compose/GlassMotion.kt)，将示例里的 CompactGlassNav 改为 SlidingGlassNav，传入当前 accent、dark、motion 与 elastic。A 的 reduceMotion 与 B 的 motion 含义相反。A 的选中色替换为宿主强调色。两者的图标槽签名一致。
+
 [Backdrop 2.0.2](../assets/compose/backdrop-2.0.2/) 包含库的 commonMain、androidMain、skikoMain 源码，示例 Kotlin 文件和依赖版本参考。它是源码快照，未包含完整 Gradle 工程、壁纸资源、APK 或预下载依赖。先查宿主版本。已有匹配库时直接复用，避免把同一库源码和 Maven 依赖重复加入。
 
 ## 接入常规控件
